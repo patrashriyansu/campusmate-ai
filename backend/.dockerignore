@@ -1,0 +1,16 @@
+# Backend
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.pytest_cache/
+*.db
+*.sqlite3
+uploads/
+
+# Frontend
+node_modules/
+dist/
+build/
+.vite/
