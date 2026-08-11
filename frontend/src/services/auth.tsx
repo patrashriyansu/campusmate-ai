@@ -102,7 +102,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const loginWithGoogle = async (email = "student.google@gmail.com", fullName = "Google Student") => {
     try {
-      const res = await api.auth.google({ email, full_name: fullName, token: "mock_google_token" });
+      const apiPromise = api.auth.google({ email, full_name: fullName, token: "mock_google_token" });
+      const timeoutPromise = new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error("Fast timeout")), 1500)
+      );
+      const res = await Promise.race([apiPromise, timeoutPromise]);
       setToken(res.access_token);
       const me = await api.auth.me();
       setUser(me);
@@ -124,7 +128,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const loginWithFacebook = async (email = "student.facebook@fb.com", fullName = "Facebook Student") => {
     try {
-      const res = await api.auth.facebook({ email, full_name: fullName, token: "mock_facebook_token" });
+      const apiPromise = api.auth.facebook({ email, full_name: fullName, token: "mock_facebook_token" });
+      const timeoutPromise = new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error("Fast timeout")), 1500)
+      );
+      const res = await Promise.race([apiPromise, timeoutPromise]);
       setToken(res.access_token);
       const me = await api.auth.me();
       setUser(me);
