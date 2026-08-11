@@ -191,30 +191,48 @@ export default function Login() {
             <p className="mt-3 text-xs text-slate-500">Choose an account to continue to CampusMate AI</p>
 
             <div className="mt-4 space-y-2">
+              {/* Guest Student Option (For Unknown Visitors) */}
+              <button
+                onClick={() => void selectSocialAccount("google", "guest.student@gmail.com", "Guest Student")}
+                className="flex w-full items-center gap-3 rounded-xl border border-brand-200 bg-brand-50/50 p-3 text-left transition hover:bg-brand-50 hover:border-brand-300"
+              >
+                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-600 text-sm font-bold text-white">
+                  G
+                </div>
+                <div className="flex-1 overflow-hidden">
+                  <p className="text-xs font-bold text-brand-900">Guest Student (Unknown Visitor)</p>
+                  <p className="truncate text-[11px] text-brand-600">guest.student@gmail.com</p>
+                </div>
+                <ShieldCheck size={16} className="text-brand-600" />
+              </button>
+
+              {/* Shriyansu Patra Option */}
               <button
                 onClick={() => void selectSocialAccount("google", "patrashriyansu@gmail.com", "Shriyansu Patra")}
                 className="flex w-full items-center gap-3 rounded-xl border border-slate-200 p-3 text-left transition hover:bg-slate-50"
               >
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-600 text-sm font-bold text-white">
+                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-indigo-600 text-sm font-bold text-white">
                   S
                 </div>
                 <div className="flex-1 overflow-hidden">
                   <p className="text-xs font-semibold text-slate-800">Shriyansu Patra</p>
                   <p className="truncate text-[11px] text-slate-500">patrashriyansu@gmail.com</p>
                 </div>
-                <ShieldCheck size={16} className="text-emerald-500" />
               </button>
 
+              {/* Custom Google Account Option */}
               <button
-                onClick={() => void selectSocialAccount("google", "student@campusmate.ai", "CampusMate Student")}
-                className="flex w-full items-center gap-3 rounded-xl border border-slate-200 p-3 text-left transition hover:bg-slate-50"
+                onClick={() => void selectSocialAccount("google", email.trim() || "new.user@gmail.com", "Google Student")}
+                className="flex w-full items-center gap-3 rounded-xl border border-dashed border-slate-300 p-3 text-left transition hover:bg-slate-50"
               >
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-indigo-600 text-sm font-bold text-white">
-                  C
+                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-200 text-slate-600">
+                  +
                 </div>
                 <div className="flex-1 overflow-hidden">
-                  <p className="text-xs font-semibold text-slate-800">CampusMate Student</p>
-                  <p className="truncate text-[11px] text-slate-500">student@campusmate.ai</p>
+                  <p className="text-xs font-semibold text-slate-700">Use another Google account</p>
+                  <p className="truncate text-[11px] text-slate-400">
+                    {email ? email : "Click to sign in with your email"}
+                  </p>
                 </div>
               </button>
             </div>
@@ -237,21 +255,34 @@ export default function Login() {
                 <X size={18} />
               </button>
             </div>
-            <p className="mt-3 text-xs text-slate-500">You previously logged in to CampusMate AI with Facebook.</p>
+            <p className="mt-3 text-xs text-slate-500">Sign in to CampusMate AI with Facebook</p>
 
             <div className="mt-4 space-y-2">
               <button
-                onClick={() => void selectSocialAccount("facebook", "patrashriyansu@gmail.com", "Shriyansu Patra")}
+                onClick={() => void selectSocialAccount("facebook", "guest.facebook@fb.com", "Guest Facebook User")}
                 className="flex w-full items-center justify-between rounded-xl bg-[#1877F2] p-3 text-white transition hover:bg-[#166FE5]"
               >
                 <div className="flex items-center gap-3">
                   <User size={20} />
                   <div className="text-left">
-                    <p className="text-xs font-bold">Continue as Shriyansu</p>
-                    <p className="text-[10px] opacity-80">patrashriyansu@gmail.com</p>
+                    <p className="text-xs font-bold">Continue as Guest User</p>
+                    <p className="text-[10px] opacity-80">guest.facebook@fb.com</p>
                   </div>
                 </div>
                 <Check size={18} />
+              </button>
+
+              <button
+                onClick={() => void selectSocialAccount("facebook", "patrashriyansu@gmail.com", "Shriyansu Patra")}
+                className="flex w-full items-center justify-between rounded-xl border border-slate-200 p-3 text-slate-700 transition hover:bg-slate-50"
+              >
+                <div className="flex items-center gap-3">
+                  <User size={20} className="text-slate-400" />
+                  <div className="text-left">
+                    <p className="text-xs font-semibold">Shriyansu Patra</p>
+                    <p className="text-[10px] text-slate-400">patrashriyansu@gmail.com</p>
+                  </div>
+                </div>
               </button>
             </div>
           </div>
