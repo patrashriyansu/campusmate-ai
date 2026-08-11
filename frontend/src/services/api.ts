@@ -42,14 +42,14 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   }
 
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 3500);
+  const timeoutId = setTimeout(() => controller.abort(), 15000);
 
   let res: Response;
   try {
     res = await fetch(`${API_BASE}${path}`, { ...init, headers, signal: controller.signal });
   } catch (err) {
     if (err instanceof Error && err.name === "AbortError") {
-      throw new Error("Server response timed out. Switching to offline mode.");
+      throw new Error("Unable to connect to server. Please try again or check your backend connection.");
     }
     throw err;
   } finally {
