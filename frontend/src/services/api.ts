@@ -103,9 +103,14 @@ export const api = {
       request<{ access_token: string; token_type: string }>("/api/auth/login", json("POST")(data)),
     google: (data: { email: string; full_name?: string; token?: string }) =>
       request<{ access_token: string; token_type: string }>("/api/auth/google", json("POST")({ ...data, provider: "google" })),
+    googleUrl: (redirectUri?: string) =>
+      request<{ url: string; state: string }>(`/api/auth/google/url${redirectUri ? `?redirect_uri=${encodeURIComponent(redirectUri)}` : ""}`),
+    googleCallback: (data: { code: string; state?: string; redirect_uri?: string }) =>
+      request<{ access_token: string; token_type: string; user: import("../types").User }>("/api/auth/google/callback", json("POST")(data)),
     facebook: (data: { email: string; full_name?: string; token?: string }) =>
       request<{ access_token: string; token_type: string }>("/api/auth/facebook", json("POST")({ ...data, provider: "facebook" })),
     me: () => request<import("../types").User>("/api/auth/me"),
+    logout: () => request<{ message: string }>("/api/auth/logout", { method: "POST" }),
   },
 
   students: {

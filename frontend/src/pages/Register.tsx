@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Sparkles, Loader2 } from "lucide-react";
+import { api } from "../services/api";
 import { useAuth } from "../services/auth";
 
 export default function Register() {
@@ -30,6 +31,13 @@ export default function Register() {
     setError(null);
     setBusyProvider("google");
     try {
+      const redirectUri = `${window.location.origin}/auth/callback/google`;
+      const res = await api.auth.googleUrl(redirectUri);
+      if (res.url && !res.url.includes("MOCK_GOOGLE_CLIENT_ID")) {
+        sessionStorage.setItem("google_oauth_state", res.state);
+        window.location.href = res.url;
+        return;
+      }
       await loginWithGoogle(email.trim() || undefined, fullName.trim() || undefined);
       navigate("/app/dashboard");
     } catch (err) {

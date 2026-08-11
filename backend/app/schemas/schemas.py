@@ -34,6 +34,18 @@ class SocialLoginRequest(BaseModel):
     token: str = Field(default="mock_token", min_length=1)
     email: EmailStr
     full_name: str = Field(default="", max_length=120)
+    avatar_url: str | None = None
+
+
+class GoogleAuthUrlResponse(BaseModel):
+    url: str
+    state: str
+
+
+class GoogleAuthCallbackRequest(BaseModel):
+    code: str
+    state: str | None = None
+    redirect_uri: str | None = None
 
 
 class TokenResponse(BaseModel):
@@ -48,6 +60,9 @@ class UserOut(BaseModel):
     id: int
     email: EmailStr
     full_name: str
+    google_id: str | None = None
+    avatar_url: str | None = None
+    auth_provider: str = "local"
     is_active: bool
     created_at: datetime
 

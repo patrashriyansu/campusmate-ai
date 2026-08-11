@@ -265,20 +265,54 @@ def authenticate_or_create_social_user(
     email: str,
     full_name: str = "",
     provider: str = "google",
+    google_id: str | None = None,
+    avatar_url: str | None = None,
 ) -> User:
     """Authenticate an existing user or create a new student account via Google/Facebook OAuth."""
     normalized = email.strip().lower()
-    user = db.query(User).filter(User.email == normalized).first()
+
+    user = None
+    if google_id:
+        user = db.query(User).filter(User.google_id == google_id).first()
+
     if user is None:
-        # Create user with a strong random password since auth is managed by OAuth provider
+        user = db.query(User).filter(User.email == normalized).first()
+
+    if user is None:
         import secrets
+
         random_pass = f"social_{provider}_{secrets.token_hex(16)}"
-        user = create_user(db, email=normalized, password=random_pass, full_name=full_name)
+        user = create_user(
+            db,
+            email=normalized,
+            password=random_pass,
+            full_name=full_name or f"{provider.capitalize()} Student",
+        )
+        user.auth_provider = provider
+        if google_id:
+            user.google_id = google_id
+        if avatar_url:
+            user.avatar_url = avatar_url
+        db.commit()
+        db.refresh(user)
     else:
-        # Backfill profile name if not set
+        updated = False
+        if google_id and not user.google_id:
+            user.google_id = google_id
+            updated = True
+        if avatar_url and not user.avatar_url:
+            user.avatar_url = avatar_url
+            updated = True
         if full_name and not user.full_name:
             user.full_name = full_name
+            updated = True
+        if user.auth_provider == "local" and provider != "local":
+            user.auth_provider = provider
+            updated = True
+        if updated:
             db.commit()
+            db.refresh(user)
         get_or_create_profile(db, user.id)
+
     return user
 

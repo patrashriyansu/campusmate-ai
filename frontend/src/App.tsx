@@ -14,6 +14,8 @@ import ResumeAnalyzer from "./pages/ResumeAnalyzer";
 import KnowledgeBase from "./pages/KnowledgeBase";
 import Settings from "./pages/Settings";
 
+import GoogleCallback from "./pages/GoogleCallback";
+
 function Protected({ children }: { children: JSX.Element }) {
   const { user, loading } = useAuth();
   if (loading) return <FullScreenLoading />;
@@ -38,6 +40,7 @@ export default function App() {
       <Route path="/" element={<Landing />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
+      <Route path="/auth/callback/google" element={<GoogleCallback />} />
       <Route
         path="/app"
         element={

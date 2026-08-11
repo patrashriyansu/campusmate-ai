@@ -29,6 +29,11 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:5173,http://localhost:3000,http://localhost:5174"
     frontend_url: str = "http://localhost:5173"
 
+    # --- Google OAuth 2.0 / OIDC ---
+    google_client_id: str = ""
+    google_client_secret: str = ""
+    google_redirect_uri: str = "http://localhost:5173/auth/callback/google"
+
     # --- Security ---
     jwt_secret: str = "bb7224ed0e0cd5114e36a581b7f651458662cbecd14cc4a3d4242fae4b4e5864"
     jwt_algorithm: str = "HS256"
